@@ -3,21 +3,41 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Форма реєстрації замовлення</title>
+    <title>Форма замовлення</title>
+    <style>
+        body { font-family: sans-serif; background-color: #f4f7f6; display: flex; justify-content: center; padding: 20px; }
+        .form-container { background: white; padding: 25px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); width: 100%; max-width: 400px; }
+        h2 { color: #333; margin-top: 0; }
+        label { display: block; margin-top: 15px; font-weight: bold; }
+        input, textarea { width: 100%; padding: 10px; margin-top: 5px; border: 1px solid #ddd; border-radius: 4px; box-sizing: border-box; }
+        button { background-color: #28a745; color: white; border: none; padding: 12px; width: 100%; border-radius: 4px; cursor: pointer; margin-top: 20px; font-size: 16px; }
+        button:hover { background-color: #218838; }
+    </style>
 </head>
 <body>
-    <h1>Реєстрація замовлення</h1>
-    <form action="YOUR_GOOGLE_APPS_SCRIPT_URL" method="POST">
-        <label for="name">Ім'я:</label><br>
-        <input type="text" id="name" name="name" required><br><br>
 
-        <label for="email">Електронна пошта:</label><br>
-        <input type="email" id="email" name="email" required><br><br>
+<div class="form-container">
+    <h2>Форма реєстрації</h2>
+    <!-- Вставте ваш Web App URL у атрибут action -->
+    <form id="orderForm" action="https://script.google.com/macros/s/AKfycbxR3C5DU9obkGfgEuM_U_pKx_mjIxmQPDDEi4RPZoQ7897-sRquFA6Yzqp_nqy95inubw/exec" method="POST">
+        <label>ПІБ:</label>
+        <input type="text" name="name" required placeholder="Іван Іванов">
 
-        <label for="product">Продукт:</label><br>
-        <input type="text" id="product" name="product" required><br><br>
+        <label>Телефон:</label>
+        <input type="tel" name="phone" required placeholder="+380...">
 
-        <input type="submit" value="Відправити">
+        <label>Деталі замовлення:</label>
+        <textarea name="order_details" rows="3" placeholder="Опишіть замовлення"></textarea>
+
+        <label>Кількість (шт):</label>
+        <input type="number" name="quantity" min="1" value="1">
+
+        <label>Примітка:</label>
+        <input type="text" name="notes">
+
+        <button type="submit">Надіслати в таблицю</button>
     </form>
+</div>
+
 </body>
 </html>
